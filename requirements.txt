@@ -1,0 +1,15 @@
+torch>=2.0.0
+transformers>=4.38.0
+peft>=0.10.0
+accelerate
+scikit-learn
+numpy
+scipy
+tqdm
+huggingface_hub
+sentencepiece
+datasets
+tensorboard
+matplotlib
+openai
+tiktoken
