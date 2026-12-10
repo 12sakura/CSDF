@@ -124,11 +124,14 @@ bash scripts/setup/build_data.sh
 If you find this work useful in your research, please consider citing our paper:
 
 ```bibtex
-@inproceedings{luo2027what,
-  title     = {What and How: A Content-Style Dual-View Framework for Machine-Revised Text Detection},
-  author    = {Luo, Zhe and Wu, Di and Liu, Xuezheng and Guo, Chunyu and Quan, Guocong},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year      = {2027}
+@misc{luo2026howcontentstyledualviewframework,
+      title={What and How: A Content-Style Dual-View Framework for Machine-Revised Text Detection}, 
+      author={Zhe Luo and Di Wu and Xuezheng Liu and Chunyu Guo and Guocong Quan},
+      year={2026},
+      eprint={2612.14875},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.14875}, 
 }
 ```
 
