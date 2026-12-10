@@ -10,6 +10,8 @@
 <sup>2</sup> Key Laboratory of Machine Intelligence and Advanced Computing (Sun Yat-sen University), Ministry of Education, China  
 <sup>\*</sup> Corresponding author
 
+The complete version of our paper is available at <http://arxiv.org/abs/2612.14875>.
+
 ---
 
 ## Step 1: Environment Setup
@@ -24,26 +26,40 @@ pip install -r requirements.txt
 
 ## Step 2: Download Models
 
-Download the official pretrained CSDF checkpoint (~28 MB) from HuggingFace ([luo2466/csdf](https://huggingface.co/luo2466/csdf)):
-```bash
-bash scripts/setup/download_csdf_checkpoint.sh
-```
-
 Download the frozen `EleutherAI/gpt-neo-2.7B` backbone required by CSDF and ImBD (cached under `./models`):
 ```bash
 bash scripts/setup/download_model.sh
 ```
 
-If you also want to reproduce the metric-based and supervised baselines (`DetectGPT`, `NPR`, `Fast-DetectGPT`, `RoBERTa-base/large`), download their surrogate/backbone models:
+(**Optional**) If you also want to reproduce the metric-based and supervised baselines (`DetectGPT`, `NPR`, `Fast-DetectGPT`, `RoBERTa-base/large`), download their surrogate/backbone models:
 ```bash
 bash scripts/setup/download_other_models.sh
+```
+
+(**Optional**) Download our pretrained CSDF checkpoint (~28 MB) from HuggingFace ([luo2466/csdf](https://huggingface.co/luo2466/csdf)):
+```bash
+bash scripts/setup/download_csdf_checkpoint.sh
 ```
 
 > Note: If you skip `download_model.sh`, `EleutherAI/gpt-neo-2.7B` will be downloaded automatically from HuggingFace Hub on the first run.
 
 ---
 
-## Step 3: Evaluate
+## Step 3: Train
+
+### Train CSDF
+```bash
+bash scripts/csdf/train.sh 0
+```
+
+### Run Multilingual Experiments
+```bash
+bash scripts/csdf/train_multilang.sh 0
+```
+
+---
+
+## Step 4: Evaluate
 
 We provide the final trained CSDF checkpoint in `ckpt/csdf_gpt-neo-2.7B_500_lr1e-4_ep2_g1-0.3_g2-0.5_w0.3/` (~28 MB), trained on 500 GPT-3.5-polished sample pairs (`data/ai_detection_500_polish.raw_data.json`).
 
@@ -67,19 +83,6 @@ python csdf/eval.py \
   --datasets data/polish/gpt-4o/xsum_polish_gpt-4o.raw_data.json
 ```
 
----
-
-## Step 4: Train
-
-### Train CSDF
-```bash
-bash scripts/csdf/train.sh 0
-```
-
-### Run Multilingual Experiments
-```bash
-bash scripts/csdf/train_multilang.sh 0
-```
 
 ---
 
